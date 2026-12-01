@@ -1,12 +1,15 @@
 # freerisestudio.com
 
-The "coming soon" splash site for **FreeRise Studio**.
+The website for **FreeRise Studio**: the animated splash, a game and playtest page, an email signup and a press kit.
 
 Plain static HTML/CSS with no build step: everything in `public/` is served as is.
 
 | File (in `public/`) | What it is |
 | --- | --- |
-| `index.html` | The page. The animated splash (paper mountains, gold rays, feather + wordmark) is inline SVG with CSS animation. |
+| `index.html` | Home page: animated splash (inline SVG + CSS animation), then the game section, playtest steps, email signup and footer. |
+| `styles.css` | Shared styles for the sections below the splash and for the press kit. |
+| `press/index.html` | Press kit at `/press/`: fact sheet, descriptions, trailer/screenshot slots, logo downloads, contact. |
+| `press/logo/` | Downloadable logo files (light, dark, feather icon; PNG + SVG). |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | Feather icons for browser tabs, phones and bookmarks. |
 | `og-image.png` | Preview image shown when the link is shared on X, Discord, etc. |
 | `fonts/bricolage-700.woff2` | Bricolage Grotesque Bold (SIL Open Font License), subset to Latin. |
@@ -26,5 +29,11 @@ Every merge to `main` deploys automatically. Add `freerisestudio.com` (and `www`
 
 ## Editing
 
-- Social links and the contact email are near the bottom of `public/index.html`.
-- When the Discord invite exists, replace the `<span class="soon" …>` item with a link like the others.
+Every spot waiting on real content has a `PLACEHOLDER` HTML comment next to it. Search the files for `PLACEHOLDER` to find them all.
+On the page, placeholder text has a yellow dashed highlight (`class="ph-text"`) and media slots are striped boxes (`class="ph"`).
+
+- **Discord invite:** replace every `https://discord.gg/REPLACE-WITH-INVITE` (in `index.html` and `press/index.html`) with the real invite link.
+- **Email signup:** set the form's `action` in `index.html` to your provider's URL (Buttondown or Mailchimp, see the comment above the form). While it's empty, the form shows a "not connected yet" message instead of submitting.
+- **Gameplay clip and screenshots:** put files in `public/media/` and swap the `.ph` boxes for `<video>` / `<img>` (example markup is in the comments).
+- **Game name, pitch and press copy:** replace the highlighted `ph-text` spans and remove the `ph-text` wrapper.
+- Social links and the contact email are in the footer of each page.

@@ -32,7 +32,7 @@ Every merge to `main` deploys automatically. Add `freerisestudio.com` (and `www`
 Every spot waiting on real content has a `PLACEHOLDER` HTML comment next to it. Search the files for `PLACEHOLDER` to find them all.
 On the page, placeholder text has a yellow dashed highlight (`class="ph-text"`) and media slots are striped boxes (`class="ph"`).
 
-- **Discord invite:** replace every `https://discord.gg/REPLACE-WITH-INVITE` (in `index.html` and `press/index.html`) with the real invite link.
+- **Discord invite:** https://discord.gg/Cj2hbURfkK (permanent invite, used in `index.html` and `press/index.html`).
 - **Email signup:** set the form's `action` in `index.html` to your provider's URL (Buttondown or Mailchimp, see the comment above the form). While it's empty, the form shows a "not connected yet" message instead of submitting.
 - **Gameplay clip and screenshots:** put files in `public/media/` and swap the `.ph` boxes for `<video>` / `<img>` (example markup is in the comments).
 - **Game name, pitch and press copy:** replace the highlighted `ph-text` spans and remove the `ph-text` wrapper.

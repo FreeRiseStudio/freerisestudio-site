@@ -13,6 +13,7 @@ Plain static HTML/CSS with no build step: everything in `public/` is served as i
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | Feather icons for browser tabs, phones and bookmarks. |
 | `og-image.png` | Preview image shown when the link is shared on X, Discord, etc. |
 | `fonts/bricolage-700.woff2` | Bricolage Grotesque Bold (SIL Open Font License), subset to Latin. |
+| `fonts/bricolage-800c.woff2` | Bricolage Grotesque Condensed ExtraBold (same licence), the poster headline font, matching the wordmark. |
 | `_headers` | Response headers (security headers, font caching). |
 
 ## Deploying on Cloudflare (Workers)
@@ -30,10 +31,10 @@ Every merge to `main` deploys automatically. Add `freerisestudio.com` (and `www`
 ## Editing
 
 Every spot waiting on real content has a `PLACEHOLDER` HTML comment next to it. Search the files for `PLACEHOLDER` to find them all.
-On the page, placeholder text has a yellow dashed highlight (`class="ph-text"`) and media slots are striped boxes (`class="ph"`).
+On the page, placeholder text has a dashed gold underline (`class="ph-text"`) and media slots are dark "screens" with a PLACEHOLDER sticker (`class="screen"`).
 
 - **Discord invite:** https://discord.gg/Cj2hbURfkK (permanent invite, used in `index.html` and `press/index.html`).
 - **Email signup:** set the form's `action` in `index.html` to your provider's URL (Buttondown or Mailchimp, see the comment above the form). While it's empty, the form shows a "not connected yet" message instead of submitting.
-- **Gameplay clip and screenshots:** put files in `public/media/` and swap the `.ph` boxes for `<video>` / `<img>` (example markup is in the comments).
+- **Game section (Rook & Rampart):** the big slot under the title shows a screenshot with a "Gameplay trailer coming soon" sticker; swap in a `<video>` or YouTube `<iframe>` when footage is ready (example in the comment above it). Screenshots live in `public/media/shots/` (`NAME.webp` full size for the viewer and press downloads, `NAME-800.webp` for the grid); feature card images are `public/media/feature-*.webp`. To add a screenshot, copy a `<li>` in the `.gallery` list in `index.html`.
 - **Game name, pitch and press copy:** replace the highlighted `ph-text` spans and remove the `ph-text` wrapper.
 - Social links and the contact email are in the footer of each page.

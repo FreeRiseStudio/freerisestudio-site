@@ -256,7 +256,7 @@ footer {
 <section class="scene rays" id="game" aria-labelledby="game-title">
   <div class="wrap">
     <header class="game-head pop">
-      <span class="kicker">Our first game</span>
+      <span class="kicker">Our first game &middot; working title</span>
       <h2 class="poster" id="game-title">Rook <em>&amp;</em> Rampart</h2>
       <p class="lede">A 2D platformer MOBA in a hand-cut paper world. Pick a hero, push your lane and storm the enemy castle. Jump in for one match or a hundred.</p>
       <ul class="tags" aria-label="At a glance">
@@ -264,19 +264,17 @@ footer {
       </ul>
     </header>
 
-    <!-- Gameplay clip: a 24 second muted loop cut from the mage mashup (media/rook-rampart-gameplay.mp4).
-         It only starts loading when it scrolls into view. To use a YouTube trailer instead, replace the <video> with
-           <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Rook & Rampart trailer" allowfullscreen loading="lazy"></iframe> -->
+    <!-- Key art slot. When a gameplay clip is ready, put it here as
+           <video src="/media/gameplay.mp4" poster="/media/shots/goblin-volcano.webp" autoplay muted loop playsinline></video>
+         or a YouTube embed:
+           <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Gameplay trailer" allowfullscreen loading="lazy"></iframe> -->
     <figure class="trailer cutout tape pop">
       <div class="sheet">
         <div class="screen">
-          <video id="clip" muted loop playsinline preload="none" poster="/media/rook-rampart-gameplay-poster.webp" aria-label="Rook &amp; Rampart gameplay: a mage fighting across castle walls, sky islands and snowy ramparts" width="1280" height="720">
-            <source src="/media/rook-rampart-gameplay.mp4" type="video/mp4">
-          </video>
-          <button class="clip-toggle" type="button" aria-pressed="false" aria-label="Pause the gameplay clip"><span class="i-pause" aria-hidden="true"></span><span class="i-play" aria-hidden="true"></span></button>
+          <img src="/media/shots/goblin-volcano.webp" alt="The goblin castle meets a stone bridge beneath an erupting volcano" width="1920" height="1080" fetchpriority="low">
+          <span class="soon-sticker">Gameplay trailer coming soon</span>
         </div>
       </div>
-      <figcaption>Early build: mage gameplay</figcaption>
     </figure>
 
     <!-- Feature copy is a first draft: edit to match the game -->
@@ -310,7 +308,7 @@ footer {
     </div>
     <ul class="gallery" aria-label="Screenshots (opens a larger view)">
       <li class="pop"><a href="/media/shots/heroes-closeup.webp"><img src="/media/shots/heroes-closeup-800.webp" alt="A wizard and a sword hero face off by the throne" width="800" height="450" loading="lazy"></a></li>
-      <li class="pop"><a href="/media/shots/goblin-volcano.webp"><img src="/media/shots/goblin-volcano-800.webp" alt="The goblin castle meets a stone bridge beneath an erupting volcano" width="800" height="450" loading="lazy"></a></li>
+      <li class="pop"><a href="/media/shots/castle-river.webp"><img src="/media/shots/castle-river-800.webp" alt="Castle walkways and scaffolds above the river" width="800" height="450" loading="lazy"></a></li>
       <li class="pop"><a href="/media/shots/snowy-bridge.webp"><img src="/media/shots/snowy-bridge-800.webp" alt="A snowy bridge leading to the dwarf castle" width="800" height="450" loading="lazy"></a></li>
       <li class="pop"><a href="/media/shots/sky-isles.webp"><img src="/media/shots/sky-isles-800.webp" alt="Floating sky islands around a swirling portal" width="800" height="450" loading="lazy"></a></li>
       <li class="pop"><a href="/media/shots/castle-front.webp"><img src="/media/shots/castle-front-800.webp" alt="Red-roofed towers and a catapult above the castle front" width="800" height="450" loading="lazy"></a></li>
@@ -409,25 +407,6 @@ document.getElementById("y").textContent = new Date().getFullYear();
       setTimeout(function () { note.textContent = "Thanks! Check your inbox to confirm."; note.className = "form-note"; }, 50);
     }
   });
-  // gameplay clip: loads and plays only while on screen; paused by default for reduced motion
-  var clip = document.getElementById("clip");
-  var toggle = document.querySelector(".clip-toggle");
-  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var userPaused = still, onScreen = false;
-  function syncClip() {
-    if (!clip) return;
-    if (onScreen && !userPaused) { var p = clip.play(); if (p && p.catch) p.catch(function () {}); }
-    else clip.pause();
-    toggle.setAttribute("aria-pressed", userPaused ? "true" : "false");
-    toggle.setAttribute("aria-label", userPaused ? "Play the gameplay clip" : "Pause the gameplay clip");
-  }
-  if (clip && toggle) {
-    toggle.addEventListener("click", function () { userPaused = !userPaused; if (!userPaused) onScreen = true; syncClip(); });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; syncClip(); }, { threshold: .35 }).observe(clip);
-    } else { onScreen = true; syncClip(); }
-  }
-
   // screenshot viewer
   var viewer = document.querySelector(".viewer");
   var links = Array.prototype.slice.call(document.querySelectorAll(".gallery a"));

@@ -35,6 +35,6 @@ On the page, placeholder text has a dashed gold underline (`class="ph-text"`) an
 
 - **Discord invite:** https://discord.gg/Cj2hbURfkK (permanent invite, used in `index.html` and `press/index.html`).
 - **Email signup:** set the form's `action` in `index.html` to your provider's URL (Buttondown or Mailchimp, see the comment above the form). While it's empty, the form shows a "not connected yet" message instead of submitting.
-- **Gameplay clip and screenshots:** put files in `public/media/` and put a `<video>` / `<img>` inside each `.screen` (and remove its sticker and label) (example markup is in the comments).
+- **Game section (Rook & Rampart):** the gameplay loop is `public/media/rook-rampart-gameplay.mp4` (24 s, muted, cut from the mage mashup) with `rook-rampart-gameplay-poster.webp`. It only loads when scrolled into view and has a pause button. Screenshots live in `public/media/shots/` (`NAME.webp` full size for the viewer and press downloads, `NAME-800.webp` for the grid); feature card images are `public/media/feature-*.webp`. To add a screenshot, copy a `<li>` in the `.gallery` list in `index.html`. To swap in a YouTube trailer, see the comment above the `<video>`.
 - **Game name, pitch and press copy:** replace the highlighted `ph-text` spans and remove the `ph-text` wrapper.
 - Social links and the contact email are in the footer of each page.

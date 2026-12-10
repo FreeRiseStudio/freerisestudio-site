@@ -34,7 +34,7 @@ Every spot waiting on real content has a `PLACEHOLDER` HTML comment next to it. 
 On the page, placeholder text has a dashed gold underline (`class="ph-text"`) and media slots are dark "screens" with a PLACEHOLDER sticker (`class="screen"`).
 
 - **Discord invite:** https://discord.gg/Cj2hbURfkK (permanent invite, used in `index.html` and `press/index.html`).
-- **Email signup:** set the form's `action` in `index.html` to your provider's URL (Buttondown or Mailchimp, see the comment above the form). While it's empty, the form shows a "not connected yet" message instead of submitting.
+- **Email signup:** goes to MailerLite (account "FreeRise Studio"). The form in `index.html` keeps the site's own look and posts to the MailerLite form URL in its `action`, with `fields[email]`, `ml-submit` and `anticsrf`. Google reCAPTCHA (on in the MailerLite form) loads only when someone starts typing; if you turn reCAPTCHA off in MailerLite, set the form's `data-recaptcha=""`. On success the form swaps for a "You're on the list!" card.
 - **Game section (Rook & Rampart):** the big slot under the title shows a screenshot with a "Gameplay trailer coming soon" sticker; swap in a `<video>` or YouTube `<iframe>` when footage is ready (example in the comment above it). Screenshots live in `public/media/shots/` (`NAME.webp` full size for the viewer and press downloads, `NAME-800.webp` for the grid); feature card images are `public/media/feature-*.webp`. To add a screenshot, copy a `<li>` in the `.gallery` list in `index.html`.
 - **Game name, pitch and press copy:** replace the highlighted `ph-text` spans and remove the `ph-text` wrapper.
 - Social links and the contact email are in the footer of each page.

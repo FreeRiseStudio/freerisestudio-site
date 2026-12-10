@@ -215,6 +215,8 @@ p { line-height: 1.6; }
 /* ---------- game ---------- */
 .game-head { text-align: center; }
 .game-head .poster { margin-top: 22px; }
+.game-logo { margin: 26px auto 0; width: min(760px, 94%); line-height: 0; }
+.game-logo img { width: 100%; height: auto; filter: drop-shadow(0 12px 22px rgba(0,0,0,.5)); transform: rotate(-1.5deg); }
 .tags { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 26px 0 0; padding: 0; }
 .tags li {
   padding: 8px 14px 7px;

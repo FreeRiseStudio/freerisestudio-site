@@ -9,7 +9,8 @@ Plain static HTML/CSS with no build step: everything in `public/` is served as i
 | `index.html` | Home page: animated splash (inline SVG + CSS animation), then the game section, playtest steps, email signup and footer. |
 | `styles.css` | Shared styles for the sections below the splash and for the press kit. |
 | `press/index.html` | Press kit at `/press/`: fact sheet, descriptions, trailer/screenshot slots, logo downloads, contact. |
-| `press/logo/` | Downloadable logo files (light, dark, feather icon; PNG + SVG). |
+| `press/logo/` | Downloadable logo files: FreeRise Studio (light, dark, feather icon) and Rook & Rampart (transparent, dark, 920×430 capsule); PNG + SVG. |
+| `media/rook-rampart-logo.svg` | Rook & Rampart Battlements logo used as the game section title and in the press kit. |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | Feather icons for browser tabs, phones and bookmarks. |
 | `og-image.png` | Preview image shown when the link is shared on X, Discord, etc. |
 | `fonts/bricolage-700.woff2` | Bricolage Grotesque Bold (SIL Open Font License), subset to Latin. |

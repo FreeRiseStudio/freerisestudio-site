@@ -264,15 +264,11 @@ footer {
       </ul>
     </header>
 
-    <!-- Key art slot. When a gameplay clip is ready, put it here as
-           <video src="/media/gameplay.mp4" poster="/media/shots/goblin-volcano.webp" autoplay muted loop playsinline></video>
-         or a YouTube embed:
-           <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Gameplay trailer" allowfullscreen loading="lazy"></iframe> -->
+    <!-- Key art: silent gameplay loop (media/header-loop.mp4, 12 s). Poster shows while it loads. -->
     <figure class="trailer cutout tape pop">
       <div class="sheet">
         <div class="screen">
-          <img src="/media/shots/goblin-volcano.webp" alt="The goblin castle meets a stone bridge beneath an erupting volcano" width="1920" height="1080" fetchpriority="low">
-          <span class="soon-sticker">Gameplay trailer coming soon</span>
+          <video src="/media/header-loop.mp4" poster="/media/header-loop-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Gameplay: a brawl on the sky isles, a fight inside the goblin castle and the palisade bell tower"></video>
         </div>
       </div>
     </figure>
@@ -301,21 +297,34 @@ footer {
       </div></li>
     </ul>
 
+    <!-- Trailer: media/trailer.mp4 (27 s, with music). Plays on click. -->
+    <div class="gallery-head pop">
+      <span class="kicker paper">Trailer</span>
+      <h3 class="poster sm">See it in motion</h3>
+    </div>
+    <figure class="trailer cutout tape pop">
+      <div class="sheet">
+        <div class="screen">
+          <video src="/media/trailer.mp4" poster="/media/trailer-poster.webp" controls playsinline preload="none" aria-label="Rook &amp; Rampart gameplay trailer"></video>
+        </div>
+      </div>
+    </figure>
+
     <!-- Screenshots: full size files are media/shots/NAME.webp, grid thumbnails are NAME-800.webp. Click opens the viewer. -->
     <div class="gallery-head pop">
       <span class="kicker paper">Screenshots</span>
       <h3 class="poster sm">Take a look around</h3>
     </div>
     <ul class="gallery" aria-label="Screenshots (opens a larger view)">
-      <li class="pop"><a href="/media/shots/heroes-closeup.webp"><img src="/media/shots/heroes-closeup-800.webp" alt="A wizard and a sword hero face off by the throne" width="800" height="450" loading="lazy"></a></li>
-      <li class="pop"><a href="/media/shots/castle-river.webp"><img src="/media/shots/castle-river-800.webp" alt="Castle walkways and scaffolds above the river" width="800" height="450" loading="lazy"></a></li>
-      <li class="pop"><a href="/media/shots/snowy-bridge.webp"><img src="/media/shots/snowy-bridge-800.webp" alt="A snowy bridge leading to the dwarf castle" width="800" height="450" loading="lazy"></a></li>
-      <li class="pop"><a href="/media/shots/sky-isles.webp"><img src="/media/shots/sky-isles-800.webp" alt="Floating sky islands around a swirling portal" width="800" height="450" loading="lazy"></a></li>
-      <li class="pop"><a href="/media/shots/castle-front.webp"><img src="/media/shots/castle-front-800.webp" alt="Red-roofed towers and a catapult above the castle front" width="800" height="450" loading="lazy"></a></li>
-      <li class="pop"><a href="/media/shots/castle-floors.webp"><img src="/media/shots/castle-floors-800.webp" alt="Heroes and troops fighting on three castle floors" width="800" height="450" loading="lazy"></a></li>
-      <li class="pop"><a href="/media/shots/dwarf-tower.webp"><img src="/media/shots/dwarf-tower-800.webp" alt="The dwarf castle and its round tower by the water" width="800" height="450" loading="lazy"></a></li>
-      <li class="pop"><a href="/media/shots/goblin-fortress.webp"><img src="/media/shots/goblin-fortress-800.webp" alt="The goblin fortress at night with lit windows and war banners" width="800" height="450" loading="lazy"></a></li>
-      <li class="pop"><a href="/media/shots/dwarf-hall.webp"><img src="/media/shots/dwarf-hall-800.webp" alt="The dwarf king's statue in the great hall" width="800" height="450" loading="lazy"></a></li>
+      <li class="pop"><a href="/media/shots/dwarf-kings-hall.webp"><img src="/media/shots/dwarf-kings-hall-800.webp" alt="The dwarf king&#39;s statue in the great hall below a frozen waterfall" width="800" height="450" loading="lazy"></a></li>
+      <li class="pop"><a href="/media/shots/goblin-volcano-gate.webp"><img src="/media/shots/goblin-volcano-gate-800.webp" alt="The goblin king&#39;s statue in the castle under the volcano" width="800" height="450" loading="lazy"></a></li>
+      <li class="pop"><a href="/media/shots/dwarf-castle-floors.webp"><img src="/media/shots/dwarf-castle-floors-800.webp" alt="Heroes fighting across the three floors of the dwarf castle" width="800" height="450" loading="lazy"></a></li>
+      <li class="pop"><a href="/media/shots/snowy-dwarf-bridge.webp"><img src="/media/shots/snowy-dwarf-bridge-800.webp" alt="A snowy bridge leading to the dwarf castle" width="800" height="450" loading="lazy"></a></li>
+      <li class="pop"><a href="/media/shots/sky-isles-brawl.webp"><img src="/media/shots/sky-isles-brawl-800.webp" alt="A King of the Hill brawl on the floating sky isles" width="800" height="450" loading="lazy"></a></li>
+      <li class="pop"><a href="/media/shots/goblin-castle-battle.webp"><img src="/media/shots/goblin-castle-battle-800.webp" alt="Heroes and troops fighting inside the goblin castle" width="800" height="450" loading="lazy"></a></li>
+      <li class="pop"><a href="/media/shots/palisade-bell-tower.webp"><img src="/media/shots/palisade-bell-tower-800.webp" alt="The wooden palisade and its bell tower" width="800" height="450" loading="lazy"></a></li>
+      <li class="pop"><a href="/media/shots/goblin-bridge-dusk.webp"><img src="/media/shots/goblin-bridge-dusk-800.webp" alt="The goblin bridge at dusk" width="800" height="450" loading="lazy"></a></li>
+      <li class="pop"><a href="/media/shots/goblin-river-bridge.webp"><img src="/media/shots/goblin-river-bridge-800.webp" alt="A goblin stone bridge over the river with skull cages" width="800" height="450" loading="lazy"></a></li>
     </ul>
 
     <div class="game-cta pop">

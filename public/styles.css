@@ -253,11 +253,23 @@ p { line-height: 1.6; }
 .features img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .features h3 { margin: 20px 12px 0; }
 .features p { margin: 8px 12px 0; color: var(--muted-ink); }
-.features > li { position: relative; transition: transform .4s cubic-bezier(.2,.9,.25,1.2); }
+/* Feature cards: the drop shadow is drawn by a blurred copy of the torn sheet behind the card,
+   not by filter: drop-shadow on the card itself. A filter around rotated, clipped text made some
+   browsers (Chromium on Windows with GPU raster) skip painting the heading and most of the text. */
+.features > li { position: relative; isolation: isolate; filter: none; transition: transform .4s cubic-bezier(.2,.9,.25,1.2); }
+.features > li::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgba(0,0,0,.5); clip-path: var(--torn-1);
+  transform: translateY(12px); filter: blur(10px); pointer-events: none;
+}
+.features > li.t2::before { clip-path: var(--torn-2); }
+.features > li.t3::before { clip-path: var(--torn-3); }
+.features .sheet { position: relative; }
+.features h3 { color: var(--ink); }
 .features > li:nth-child(1) { transform: rotate(-1.6deg); }
-.features > li:nth-child(2) { transform: rotate(1.2deg) translateY(28px); }
+.features > li:nth-child(2) { transform: rotate(1.2deg); margin-top: 28px; margin-bottom: -28px; }
 .features > li:nth-child(3) { transform: rotate(.8deg); }
-.features > li:nth-child(4) { transform: rotate(-1deg) translateY(28px); }
+.features > li:nth-child(4) { transform: rotate(-1deg); margin-top: 28px; margin-bottom: -28px; }
 
 .gallery-head { margin-top: clamp(100px, 12vw, 150px); text-align: center; }
 .gallery-head .poster { margin-top: 18px; }
@@ -440,13 +452,13 @@ p { line-height: 1.6; }
 /* ---------- scroll-in motion ---------- */
 .js .pop { opacity: 0; translate: 0 40px; transition: opacity .7s ease, translate .8s cubic-bezier(.2,.9,.25,1.15); }
 .js .pop.in { opacity: 1; translate: 0 0; }
+.js .features > .pop { translate: none; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 800px) {
   .features, .steps { grid-template-columns: 1fr; }
   .features { width: min(480px, 100%); }
-  .features > li:nth-child(2) { transform: rotate(1.2deg); }
-  .features > li:nth-child(4) { transform: rotate(-1deg); }
+  .features > li:nth-child(2), .features > li:nth-child(4) { margin-top: 0; margin-bottom: 0; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .gallery li:last-child { display: none; }
   .v-prev, .v-next { top: auto; bottom: 14px; translate: none; }
